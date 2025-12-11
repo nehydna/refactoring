@@ -64,8 +64,8 @@ export const buttonsClosePopup = Array.from(document.querySelectorAll('.form-con
 
 //profile edit inputs
 
-export const userFirstName = document.querySelector('#firstName');
-export const userLastName = document.querySelector('#lastName');
+// export const userFirstName = document.querySelector('#firstName');
+// export const userLastName = document.querySelector('#lastName');
 
 //
 //profile variables
