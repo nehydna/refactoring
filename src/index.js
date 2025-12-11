@@ -1,6 +1,6 @@
 import {userImagesArray} from './scripts/initialCards.js';
-import {formValidation} from './scripts/validations.js';
-import {templateCard, userLoaded, renderCard, toggleLikeButton} from './scripts/card.js';
+import {FormValidator} from './scripts/validations.js';
+import {userLoaded, Card} from './scripts/card.js';
 import './styles/index.css'; 
 
 
@@ -8,21 +8,18 @@ import './styles/index.css';
 
 const popupEditProfile = document.querySelector('.popup_edit_profile');
 const popupAddCard = document.querySelector('.popup_add_card');
-const cardOpen = document.querySelector('.popup_card_open');
+export const cardImageOpen = document.querySelector('.popup_type_image');
+const cardSelector = '#user-loaded-card';
 
 
 //forms, inputs
 
-const formElement = document.querySelector('.registr')
+// const formElement = document.querySelector('.registr')
 
 const formEditProfile = document.querySelector('#form-edit-profile');
 const formEdd = document.querySelector('#form-edd');
-const formInput = document.querySelector('.registr__name');
+// const formInput = document.querySelector('.registr__name');
 
-//form add card inputs
-
-const thoughtsPhoto = document.querySelector('#thoughtsPhoto');
-const thoughtsDescription = document.querySelector('#thoughtsDescription');
 
 //buttons
 
@@ -31,13 +28,10 @@ const buttonAddCard = document.querySelector('.user-information__submit');
 
 
 
-const buttonsClosePopup = Array.from(document.querySelectorAll('.form-container__close'));
+export const buttonsClosePopup = Array.from(document.querySelectorAll('.form-container__close'));
 
 
-//zoom inputs
 
-const cardOpenDescription = document.querySelector('.form-container__card-description');
-const cardOpenPic = document.querySelector('.form-container__card-pic');
 
 //profile edit inputs
 
@@ -50,20 +44,37 @@ const userName = document.querySelector('.header__menu-user-name');
 const greetingUser = document.querySelector('.header__menu-greeting');
 
 
+ const settingsValidation = {
+    form: '.registr',
+    inputElement: '.registr__name',
+    buttonElement: '.registr__submit',
+    spanElementError: '.registr__name-error_active',
+    inputElementError: '.registr__name_type_error',
+
+}
+
+const editFormValidator = new FormValidator(settingsValidation, popupEditProfile);
+const cardFormValidator = new FormValidator(settingsValidation, popupAddCard);
+
+editFormValidator.enableValidationForm();
+cardFormValidator.enableValidationForm();
 
 
 
-userImagesArray.forEach(function (items) {
-    renderCard(items.link, items.name)
-
+userImagesArray.forEach(function (item) {
+    const card = new Card(item, cardSelector);
+       const cardElement = card.generateCard();
+  
+      // Добавляем в DOM
+      userLoaded.append(cardElement);
 })
 
 
-function openPopup(popup) {
+export function openPopup(popup) {
     popup.classList.add('popup_active');
 }
 
-function closePopup(popup) {
+ export function closePopup(popup) {
     popup.classList.remove('popup_active')
 }
 
@@ -71,16 +82,13 @@ function closePopup(popup) {
 
 function handleAddCard() {
     event.preventDefault()
-    renderCard(thoughtsPhoto.value, thoughtsDescription.value)
+     const card = new Card({link: thoughtsPhoto.value, name: thoughtsDescription.value}, cardSelector);
+     const cardElement = card.generateCard();
+     userLoaded.prepend(cardElement);
     closePopup(popupAddCard)
     formEdd.reset();
 }
 
-export function zoomImageCard(photo, titles) {
-    openPopup(cardOpen)
-    cardOpenPic.src = photo;
-    cardOpenDescription.textContent = titles;
-}
 
 function saveUserName() {
     event.preventDefault()

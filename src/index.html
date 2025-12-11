@@ -114,6 +114,10 @@
                         <input type="url" class="registr__name" id="thoughtsPhoto" name="pictureAdd" value="" placeholder="picture link" required>
                         <span class="registr__name-error thoughtsPhoto-error"></span>
                     </label>
+                    <label class="form__file-field">
+                        <input class="registr__image-choose" type="file" name="add__card-pic"
+      accept=".jpg, .jpeg, .png">
+                    </label>
                     <label class="form__field">
                         <input type="text" class="registr__name" id="thoughtsDescription" name="descriptionAdd" value="" placeholder="picture name" required minlength="2" maxlength="200">
                         <span class="registr__name-error thoughtsDescription-error"></span>
@@ -122,11 +126,11 @@
                 </form>
             </div>
         </div>
-        <div class="popup popup_card_open">
+        <div class="popup popup_type_image">
             <div class="zoom-container form-container">
                 <img src="#" alt="" class="form-container__card-pic">
                 <p class="form-container__card-description"></p>
-                <button class="form-container__close" type="button" id="card-close"></button>
+                <button class="form-container__close zoom" type="button" id="card-close"></button>
             </div>
 
         </div>

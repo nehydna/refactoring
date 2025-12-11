@@ -1,55 +1,71 @@
 
-import {zoomImageCard} from '../index.js'
+import {openPopup, cardImageOpen} from '../index.js'
 
-export const templateCard = document.querySelector('#user-loaded-card').content;
+
 export const userLoaded = document.querySelector('.user-loaded');
 
 
-function createCard(photo, titles) {
-
-    const messagePhoto = templateCard.querySelector('.message-photo').cloneNode(true);
-
-    const messagePhotoPicture = messagePhoto.querySelector('.message-photo__picture');
-
-    const messagePhotoDescription = messagePhoto.querySelector('.message-photo__description');
-    const formEdd = document.querySelector('#form-edd');
-
-    const likeButton = messagePhoto.querySelector('.message-photo__like')
-    likeButton.textContent = 'like';
-    likeButton.addEventListener('click', toggleLikeButton)
-
-
-    const trashButton = messagePhoto.querySelector('.message-photo__trash');
-
-
-    trashButton.addEventListener('click', function () {
-        const articleItem = trashButton.closest('.message-photo');
-        articleItem.remove();
-    })
-
-
-    messagePhotoPicture.src = photo;
-    messagePhotoPicture.alt = titles;
-    messagePhotoDescription.textContent = titles;
-
-
-    messagePhotoPicture.addEventListener('click', function () {
-        zoomImageCard(photo, titles)
-    })
+export class Card {
+    constructor (data, selector) {
+        this.photo = data.link;
+        this.titles = data.name;
+        this.selector = selector
+    }
     
-    const buttonSubmitAddCards = formEdd.querySelector('.registr__submit_type_add');
 
-    buttonSubmitAddCards.disabled = true;
+    _getTemplate () {
+        const messagePhoto = document.querySelector(this.selector).content
+        .querySelector('.message-photo')
+        .cloneNode(true);
+        
+       return messagePhoto
+     };
 
-    //    userLoaded.prepend(messagePhoto)
-    return messagePhoto
+     _handleLike () {
+        this.isLiked = !this.isLiked 
+       }
+
+     generateCard() {
+        this._element = this._getTemplate();
+        this._element.querySelector('.message-photo__picture').src = this.photo;
+        this._element.querySelector('.message-photo__picture').alt = this.titles;
+        this._element.querySelector('.message-photo__description').textContent = this.titles;
+        this._likeButton = this._element.querySelector('.message-photo__like');
+        this._likeButton.textContent = 'like';
+        this._trashButton = this._element.querySelector('.message-photo__trash');
+         this._setEventListeners();
+
+        return this._element;
+     }
+
+        _setEventListeners() {
+
+        this._element.querySelector('.message-photo__picture').addEventListener('click', () => {
+            this._zoomImageCard()
+        })
+       
+
+        this._likeButton.addEventListener('click', function (evt) {
+            evt.target.classList.toggle('mesage-photo__like_active')
+        });
+        
+        this._trashButton.addEventListener ('click', () => {this._removeArticleItem ()});
+     }
+     
+    _zoomImageCard() {
+       openPopup(cardImageOpen);
+       cardImageOpen.querySelector('.form-container__card-pic').src = this.photo;
+       cardImageOpen.querySelector('.form-container__card-description').textContent = this.titles;
+}
+
+     _removeArticleItem () {
+        this._element.remove();
+       
+    }
 }
 
 
-export function renderCard(photo, titles) {
-    userLoaded.prepend(createCard(photo, titles))
-}
 
-export function toggleLikeButton(evt) {
-    evt.target.classList.toggle('mesage-photo__like_active')
-}
+
+
+

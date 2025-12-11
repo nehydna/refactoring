@@ -1,74 +1,156 @@
-export const formValidation = (function() {
 
-const settings = {
-    form: '.registr',
-    inputElement: '.registr__name',
-    buttonElement: '.registr__submit',
-    spanElementError: '.registr__name-error_active',
-    inputElementError: '.registr__name_type_error',
 
+export class FormValidator {
+    constructor (data, popupElement) {
+    this.form = data.form;
+    this.inputElement = data.inputElement;
+    this.buttonElement = data.buttonElement;
+    this.spanElementError = data.spanElementError;
+    this.inputElementError = data.inputElementError;
+    this.selector = popupElement
 }
 
-const showInputError = (form, inputElement, errorMessage, settings) => {
-    const formInputError =
-        form.querySelector(`.${inputElement.id}-error`);
-    inputElement.classList.add(inputElement.inputElementError);
+  _showInputError(inputElement, errorMessage) {
+    const formInputError = this.selector.querySelector(`.${inputElement.id}-error`);
+    inputElement.classList.add(this.inputElementError);
     formInputError.textContent = errorMessage;
-}
+  }
 
-const hideInputError = (form, inputElement, settings) => {
-    const formInputError = form.querySelector(`.${inputElement.id}-error`);
-    inputElement.classList.remove(inputElement.inputElementError);
+  _hideInputError (inputElement) {
+    const formInputError = this.selector.querySelector(`.${inputElement.id}-error`);
+    inputElement.classList.remove(this.inputElementError);
     formInputError.textContent = '';
 }
 
-const checkisValid = (form, inputElement, settings) => {
+_checkisValid (inputElement) {
     if (!inputElement.validity.valid) {
-        showInputError(form, inputElement, inputElement.validationMessage);
+        this._showInputError(inputElement, inputElement.validationMessage);
     } else {
-        hideInputError(form, inputElement);
+        this._hideInputError(inputElement);
     }
 }
 
-
-const hasInvalidInput = (inputList) => {
+hasInvalidInput (inputList) {
     return inputList.some((inputElement) => {
         return !inputElement.validity.valid;
     })
 }
-
-const toggleButtonAttribute = (inputElement, buttonElement, settings) => {
-    if (hasInvalidInput(inputElement)) {
+toggleButtonAttribute (inputElement, buttonElement) {
+    if (this.hasInvalidInput(inputElement)) {
         buttonElement.disabled = true;
     } else {
-        buttonElement.disabled = false;
+      buttonElement.disabled = false;
     }
 }
 
-
-const setEventListeners = (form, settings) => {
-    const inputList = Array.from(form.querySelectorAll(settings.inputElement));
-    const buttonElement = form.querySelector(settings.buttonElement);
+_setEventListeners () {
+    // if (!this.selector || !(this.selector instanceof HTMLElement)) {
+    //    console.error("Форма не найдена или установлена неправильно");
+    //    return;
+    // }
+     this.inputList = Array.from(this.selector.querySelectorAll(this.inputElement));
+     
+     this.submitButtonElement = this.selector.querySelector(this.buttonElement);
     
-    toggleButtonAttribute(inputList, buttonElement, settings);
+     this.toggleButtonAttribute(this.inputList, this.submitButtonElement);
     
-    inputList.forEach(function (inputElement) {
-        inputElement.addEventListener('input', function () {
-            checkisValid(form, inputElement, settings);
-            toggleButtonAttribute(inputList, buttonElement, settings)
-        })
-    })
-}
+     this.inputList.forEach( (inputElement) => {
+         inputElement.addEventListener('input', () => {
+             this._checkisValid(inputElement);
+             this.toggleButtonAttribute(this.inputList, this.submitButtonElement)
+         })
+     })
+ }
 
-const enableValidationForm = (settings) => {
-    const formList = Array.from(document.querySelectorAll(settings.form));
-    formList.forEach(function (form) {
+
+enableValidationForm = () => {
+    const formList = Array.from(document.querySelectorAll(this.form));
+    formList.forEach((form) => {
         form.addEventListener('submit', (evt) => {
             evt.preventDefault();
-        })
-        setEventListeners(form, settings);
+        });
+        this._setEventListeners();
     })
 }
 
-enableValidationForm(settings);
-}())
+
+
+}
+
+
+
+
+// export const formValidation = (function() {
+
+// const settings = {
+//     form: '.registr',
+//     inputElement: '.registr__name',
+//     buttonElement: '.registr__submit',
+//     spanElementError: '.registr__name-error_active',
+//     inputElementError: '.registr__name_type_error',
+
+// }
+
+// const showInputError = (form, inputElement, errorMessage, settings) => {
+//     const formInputError =
+//         form.querySelector(`.${inputElement.id}-error`);
+//     inputElement.classList.add(inputElement.inputElementError);
+//     formInputError.textContent = errorMessage;
+// }
+
+// const hideInputError = (form, inputElement, settings) => {
+//     const formInputError = form.querySelector(`.${inputElement.id}-error`);
+//     inputElement.classList.remove(inputElement.inputElementError);
+//     formInputError.textContent = '';
+// }
+
+// const checkisValid = (form, inputElement, settings) => {
+//     if (!inputElement.validity.valid) {
+//         showInputError(form, inputElement, inputElement.validationMessage);
+//     } else {
+//         hideInputError(form, inputElement);
+//     }
+// }
+
+
+// const hasInvalidInput = (inputList) => {
+//     return inputList.some((inputElement) => {
+//         return !inputElement.validity.valid;
+//     })
+// }
+
+// const toggleButtonAttribute = (inputElement, buttonElement, settings) => {
+//     if (hasInvalidInput(inputElement)) {
+//         buttonElement.disabled = true;
+//     } else {
+//         buttonElement.disabled = false;
+//     }
+// }
+
+
+// const setEventListeners = (form, settings) => {
+//     const inputList = Array.from(form.querySelectorAll(settings.inputElement));
+//     const buttonElement = form.querySelector(settings.buttonElement);
+    
+//     toggleButtonAttribute(inputList, buttonElement, settings);
+    
+//     inputList.forEach(function (inputElement) {
+//         inputElement.addEventListener('input', function () {
+//             checkisValid(form, inputElement, settings);
+//             toggleButtonAttribute(inputList, buttonElement, settings)
+//         })
+//     })
+// }
+
+// const enableValidationForm = (settings) => {
+//     const formList = Array.from(document.querySelectorAll(settings.form));
+//     formList.forEach(function (form) {
+//         form.addEventListener('submit', (evt) => {
+//             evt.preventDefault();
+//         })
+//         setEventListeners(form, settings);
+//     })
+// }
+
+// enableValidationForm(settings);
+// }())
