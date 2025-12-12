@@ -13,7 +13,7 @@ export class FormValidator {
   _showInputError(inputElement, errorMessage) {
     const formInputError = this.selector.querySelector(`.${inputElement.id}-error`);
     inputElement.classList.add(this.inputElementError);
-    // formInputError.textContent = errorMessage;
+    formInputError.textContent = errorMessage;
   }
 
   _hideInputError (inputElement) {
